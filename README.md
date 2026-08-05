@@ -527,4 +527,209 @@ For Peak Finding:
 > **Immediate neighbour → Clue (1D)**
 
 > **Maximum of middle column → Starting point (2D)**
+> 
+## Date: 05 August 2026
 
+# Lecture 1 – Peak Finding (Part 3) | Completing the 2D Peak Finding Algorithm
+
+Today I completed the remaining concepts of 2D Peak Finding. Most of today's session was spent understanding **why the algorithm works**, rather than learning a new algorithm.
+
+---
+
+# Attempt #2 – A Better 2D Peak Finding Algorithm
+
+The improved algorithm follows these steps.
+
+```
+Choose the middle column
+
+↓
+
+Find the maximum element in that column
+
+↓
+
+Compare only its left and right neighbours
+
+↓
+
+If the left neighbour is larger,
+search the left half.
+
+If the right neighbour is larger,
+search the right half.
+
+Otherwise,
+
+the current element is a 2D Peak.
+```
+
+Initially this felt strange because I thought the algorithm should compare every surrounding element.
+
+Later I realised that it does not need to.
+
+---
+
+# Why is the Maximum of the Middle Column Chosen?
+
+This was the biggest question I had.
+
+Suppose the middle column contains
+
+```
+5
+
+7
+
+18
+
+6
+
+4
+```
+
+The algorithm chooses **18**, because it is the maximum of the entire column.
+
+Now only the left and right neighbours are compared.
+
+Example
+
+```
+15   18   20
+```
+
+Since
+
+```
+20 > 18
+```
+
+the algorithm searches only the right half.
+
+---
+
+# The Important Observation
+
+I initially thought
+
+> "What if there is an even larger value somewhere else in the matrix?"
+
+Then I realised that the objective is **not to find the largest element**.
+
+The objective is simply to find **any one 2D Peak**.
+
+A larger immediate neighbour only tells us **which half is guaranteed to contain a peak.**
+
+---
+
+# Why Don't We Compare Up and Down?
+
+This confused me for a long time.
+
+The answer is surprisingly simple.
+
+Before comparing neighbours,
+
+the algorithm already selected the **largest element in the middle column.**
+
+Therefore,
+
+```
+Current ≥ Up
+
+Current ≥ Down
+```
+
+automatically.
+
+The only remaining comparisons are
+
+- Left
+- Right
+
+If neither neighbour is larger,
+
+the current element is already greater than or equal to all four neighbours.
+
+Therefore,
+
+it is a valid **2D Peak.**
+
+---
+
+# Running Time (Intuition)
+
+The mathematical proof using recurrence
+
+```
+T(m) = T(m/2) + O(n)
+```
+
+was difficult for me to fully understand today.
+
+Instead of memorising the formula, I focused on the intuition.
+
+At every recursive step,
+
+- scan only one complete column to find its maximum,
+- discard half of the remaining columns,
+- repeat the process.
+
+The important lesson is not the formula itself, but the fact that the search space keeps becoming smaller after every step.
+
+I will revisit the recurrence later after gaining more experience with recursion.
+
+---
+
+# My Biggest Learning from Lecture 1
+
+Initially I thought algorithms become faster because computers are fast.
+
+Now I realise they become faster because they **avoid unnecessary work.**
+
+Instead of checking every possible position,
+
+they use a small clue to eliminate a large part of the problem.
+
+For Peak Finding,
+
+that clue is
+
+- the immediate neighbour in 1D,
+- the maximum of the middle column in 2D.
+
+---
+
+# Lecture 1 Summary
+
+✔ What is a Peak?
+
+✔ O(n) Peak Finding
+
+✔ Divide and Conquer
+
+✔ Immediate Neighbour Rule
+
+✔ 2D Peak Finding
+
+✔ Choosing the Maximum of the Middle Column
+
+✔ Why Only Left and Right Neighbours Matter
+
+✔ Basic intuition of the running time
+
+---
+
+## Personal Reflection
+
+Lecture 1 was much harder than I expected.
+
+The algorithm itself was not difficult, but understanding **why it works** took several study sessions.
+
+I realised that learning algorithms is less about memorising code and more about developing a way of thinking.
+
+Instead of solving every part of a problem, a good algorithm first asks:
+
+> **"Which part of the problem can I safely ignore?"**
+
+That idea is probably the most valuable lesson I learned from this lecture.
