@@ -272,3 +272,259 @@ That is why algorithms like Binary Search and Peak Finding become much faster th
 
 I think this style is much closer to your learning process. It reads like a student building intuition rather than a polished article. It also connects directly to what Prof. Demaine is trying to teach instead of just defining Big-O.
 
+# MIT 6.006 – Introduction to Algorithms
+## Lecture 1 – Peak Finding (Part 2)
+
+> **Date:** 03 August 2026
+>
+> *Personal Learning Notes by Shivendra Pratap Chandra*
+
+---
+
+# Today's Goal
+
+Today I revised the basic idea of **Divide & Conquer** and started understanding **2D Peak Finding**.
+
+Instead of finishing the lecture, I focused on understanding **why the algorithm chooses only one direction** and how the concept extends from 1D to 2D.
+
+---
+
+# 1. The Immediate Neighbour Rule ⭐
+
+The biggest takeaway today was:
+
+> **The immediate neighbour gives the clue.**
+
+Example
+
+```
+2   4   6   8   11   7   5
+            ↑
+```
+
+The middle element is **8**.
+
+Instead of checking the whole array, I only compare:
+
+- Left neighbour = 6
+- Right neighbour = 11
+
+Since **11 > 8**, the algorithm searches only the **right half**.
+
+The neighbour itself is not necessarily the peak.
+
+It simply tells me **which half must contain a peak.**
+
+---
+
+# 2. Why Only One Side?
+
+Initially I wondered:
+
+> Why not search both halves?
+
+The answer is simple.
+
+If an immediate neighbour is larger, then a peak is guaranteed somewhere in that direction.
+
+Searching the opposite half only wastes time.
+
+This is exactly why Divide & Conquer reduces the search space by half every step.
+
+---
+
+# 3. Finding the Middle (Floor Rule)
+
+The middle index is calculated using
+
+```python
+mid = (low + high) // 2
+```
+
+or mathematically
+
+```
+floor((low + high) / 2)
+```
+
+### Example (Odd)
+
+```
+1 2 3 4 5 6 7 8 9
+```
+
+```
+mid = floor((1+9)/2)
+
+mid = 5
+```
+
+The search starts from the **5th element**.
+
+---
+
+### Example (Even)
+
+```
+1 2 3 4
+```
+
+```
+mid = floor((1+4)/2)
+
+mid = 2
+```
+
+Even though there are two middle positions, the algorithm consistently chooses one (lower middle in this example).
+
+---
+
+# 4. Moving from 1D to 2D
+
+A 2D Peak has four neighbours.
+
+```
+      Up
+       ↑
+
+Left  Peak  Right
+
+       ↓
+     Down
+```
+
+Unlike 1D, I now have to think in four directions.
+
+---
+
+# 5. My Biggest Confusion Today
+
+I initially thought that in a matrix we first choose a **row**.
+
+That is **wrong.**
+
+The algorithm actually starts by choosing the **middle column**.
+
+The row is discovered automatically later.
+
+---
+
+# 6. 5 × 5 Example
+
+```
+        C1 C2 C3 C4 C5
+
+R1
+
+R2
+
+R3
+
+R4
+
+R5
+```
+
+There are **5 columns**.
+
+```
+middle column
+
+= floor((1+5)/2)
+
+= 3
+```
+
+So the algorithm first chooses **Column 3**.
+
+Then it scans only that column.
+
+Example
+
+```
+5
+7
+18
+6
+4
+```
+
+Maximum = **18**
+
+This automatically tells me the row.
+
+Current position becomes
+
+```
+(Row 3, Column 3)
+```
+
+---
+
+# 7. 4 × 4 Example
+
+```
+        C1 C2 C3 C4
+
+R1
+
+R2
+
+R3
+
+R4
+```
+
+There are **4 columns**.
+
+```
+middle column
+
+= floor((1+4)/2)
+
+= 2
+```
+
+So the algorithm starts from **Column 2**.
+
+Again, it scans only that column and finds its maximum.
+
+---
+
+# My Learning
+
+I finally understood that the algorithm **never searches the whole matrix** for the largest number.
+
+Instead it
+
+1. Chooses the middle column.
+2. Finds the maximum only in that column.
+3. Uses that position as the current point.
+
+---
+
+# Questions Still Remaining
+
+- Why does choosing the **maximum** make the algorithm correct?
+- Why do we compare only **left** and **right** neighbours after finding the maximum?
+- How does this guarantee that the correct half is selected?
+- Why does the first 2D algorithm fail?
+
+These are the topics I'll complete in the next study session.
+
+---
+
+## Personal Takeaway
+
+Today's biggest lesson wasn't Peak Finding.
+
+It was understanding that **algorithms don't try to check everything**.
+
+They look for a **small clue** that allows them to safely ignore a large part of the problem.
+
+For Peak Finding:
+
+> **Immediate neighbour → Clue (1D)**
+
+> **Maximum of middle column → Starting point (2D)**
+
