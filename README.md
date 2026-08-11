@@ -733,3 +733,148 @@ Instead of solving every part of a problem, a good algorithm first asks:
 > **"Which part of the problem can I safely ignore?"**
 
 That idea is probably the most valuable lesson I learned from this lecture.
+# MIT 6.006 — Lecture 2: Data Structures
+
+## Data Structure
+
+A data structure is a way to store data together with algorithms that support operations on that data.
+
+For example, if we store:
+
+[10, 20, 30, 40, 50]
+
+we may want to:
+- find an item
+- add an item
+- remove an item
+- replace an item
+- access an item at a particular position
+
+The data structure gives us a way to organize the data so these operations can be performed.
+
+---
+
+## Interface vs Data Structure
+
+This was one of the important ideas in the beginning of the lecture.
+
+### Interface
+
+An interface specifies **what operations are supported**.
+
+It tells us what we expect the data structure to be able to do.
+
+So:
+
+Interface = WHAT can I do?
+
+MIT calls this the **specification** and considers it the problem.
+
+Example:
+
+Suppose we want a collection that supports:
+
+- get an item
+- insert an item
+- delete an item
+
+These operations describe the interface.
+
+The interface does not tell us how the data is stored internally.
+
+---
+
+### Data Structure
+
+A data structure describes **how the operations are actually supported**.
+
+So:
+
+Data Structure = HOW do we make it work?
+
+MIT calls this the **representation** and considers it the solution.
+
+For example:
+
+Interface:
+
+"Give me the item at position 5."
+
+↓
+
+Data structure:
+
+Array
+
+↓
+
+The array can directly access the required position.
+
+---
+
+## Simple Difference
+
+Interface
+↓
+WHAT operations do we support?
+
+Data Structure
+↓
+HOW do we implement those operations?
+
+This distinction is important because the same interface can be implemented using different data structures.
+
+---
+
+## Main Interfaces in MIT 6.006
+
+The course mainly studies two interfaces:
+
+1. Sequence
+2. Set
+
+We started with the Sequence interface.
+
+---
+
+## Sequence Interface
+
+A Sequence maintains a collection of items where their **order/position matters**.
+
+Example:
+
+[10, 20, 30, 40, 50]
+
+Using zero indexing:
+
+  0   1   2   3   4
+  ↓   ↓   ↓   ↓   ↓
+[10, 20, 30, 40, 50]
+
+The position of an item is important.
+
+For example:
+
+get_at(2)
+
+returns:
+
+30
+
+The Sequence interface defines operations that we want the sequence to support.
+
+We will study these operations and then see how different data structures can implement the Sequence.
+
+---
+
+## My Understanding So Far
+
+The main idea I understood from the beginning of Lecture 2 is:
+
+Interface tells us **WHAT we want the data structure to do**.
+
+Data structure tells us **HOW we actually store/organize the data to make those operations work**.
+
+Sequence is an interface where the **position/order of items matters**.
+
+Next, the lecture explains the actual Sequence operations and how an Array can be used to implement them.
