@@ -878,3 +878,170 @@ Data structure tells us **HOW we actually store/organize the data to make those 
 Sequence is an interface where the **position/order of items matters**.
 
 Next, the lecture explains the actual Sequence operations and how an Array can be used to implement them.
+
+
+## Sequence Operations
+
+A Sequence supports different operations for working with the stored items.
+
+Example:
+
+[10, 20, 30, 40]
+
+  0   1   2   3
+
+### 1. get_at(i)
+
+`get_at(i)` returns the item stored at position `i`.
+
+Example:
+
+```python
+sequence = [10, 20, 30, 40]
+
+print(sequence[2])
+Output:30
+The sequence does not change.
+
+2. set_at(i, x)
+
+set_at(i, x) replaces the item at position i with x.
+
+Example:
+sequence = [10, 20, 30, 40]
+
+sequence[2] = 99
+
+print(sequence
+Output:
+[10, 20, 99, 40]
+The number of items remains the same.
+
+Static Operations
+
+The following operations do not change the number of stored items:
+
+get_at(i)
+set_at(i, x)
+iter_seq()
+Dynamic Operations
+
+Dynamic operations change the number of items stored in the sequence.
+
+3. insert_at(i, x)
+
+insert_at(i, x) adds x at position i.
+
+Example:sequence = [10, 20, 30, 40]
+
+sequence.insert(2, 99)
+
+print(sequence)
+[10, 20, 99, 30, 40]
+The old items after position 2 move to the right.
+
+The number of items increases by 1.
+
+4. delete_at(i)
+
+delete_at(i) removes the item at position i.
+
+Example:
+sequence = [10, 20, 30, 40]
+
+del sequence[2]
+
+print(sequence)
+[10, 20, 40]
+he items after the deleted position move to the left.
+
+The number of items decreases by 1.
+
+Operations at the Beginning and End
+5. insert_first(x)
+
+Adds an item to the beginning of the sequence.
+sequence = [10, 20, 30, 40]
+
+sequence.insert(0, 5)
+
+print(sequence)Output:
+
+[5, 10, 20, 30, 40]
+6. delete_first()
+
+Removes the first item.
+
+sequence = [10, 20, 30, 40]
+
+del sequence[0]
+
+print(sequence)
+
+Output:
+
+[20, 30, 40]
+7. insert_last(x)
+
+Adds an item to the end of the sequence.
+
+sequence = [10, 20, 30, 40]
+
+sequence.append(50)
+
+print(sequence)
+
+Output:
+
+[10, 20, 30, 40, 50]
+8. delete_last()
+
+Removes the last item.
+
+sequence = [10, 20, 30, 40]
+
+sequence.pop()
+
+print(sequence)
+
+Output:
+
+[10, 20, 30]
+Sequence Operations — Summary
+Static
+get_at(i)
+set_at(i, x)
+iter_seq()
+
+These do not change the number of stored items.
+
+Dynamic
+insert_at(i, x)
+delete_at(i)
+
+insert_first(x)
+delete_first()
+
+insert_last(x)
+delete_last()
+
+These change the number of stored items.
+
+My Understanding
+
+I practiced all eight Sequence operations using Python lists.
+
+The main distinction is:
+
+get_at → get an existing item
+set_at → replace an existing item
+insert → add an item
+delete → remove an item
+
+get_at and set_at do not change the size of the sequence.
+
+Insertion and deletion change the size of the sequence.
+
+I also noticed that when inserting or deleting from the middle or beginning, other items may have to move.
+
+This leads to the next question in the lecture:
