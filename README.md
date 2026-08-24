@@ -1045,3 +1045,236 @@ Insertion and deletion change the size of the sequence.
 I also noticed that when inserting or deleting from the middle or beginning, other items may have to move.
 
 This leads to the next question in the lecture:
+
+# MIT 6.006 — Lecture 2: Data Structures
+## Sequence Implementations — Array, Linked List, Dynamic Array
+
+### 1. Array Sequence
+
+An array stores sequence items in contiguous indexed positions.
+
+Example:
+
+[10][20][30][40]
+  0   1   2   3
+
+Because the index directly identifies the position, accessing an item by index is fast.
+
+- `get_at(i)` → Θ(1)
+- `set_at(i, x)` → Θ(1)
+
+However, insertion or deletion at a position may require shifting many existing items.
+
+For example, inserting `99` between `20` and `30`:
+
+Before:
+
+[10][20][30][40]
+
+After:
+
+[10][20][99][30][40]
+
+The items after the insertion position must be shifted to make space.
+
+Therefore, insertion/deletion at arbitrary positions can take Θ(n).
+
+---
+
+### 2. Linked List Sequence
+
+A linked list represents a sequence using nodes connected by pointers.
+
+Example:
+
+10 → 20 → 30 → 40
+
+Each node contains an item and a pointer such as `next` to the next node.
+
+Unlike an array, we cannot directly jump to an arbitrary index.
+
+To reach `30`, we follow the links:
+
+10 → 20 → 30
+
+So accessing an arbitrary position requires following the chain.
+
+The important idea is:
+
+- Array → direct access using an index
+- Linked list → follow `next` pointers
+
+Linked lists are useful when items need to be inserted or deleted by changing links rather than shifting a large block of array elements.
+
+---
+
+### 3. Dynamic Array
+
+A dynamic array uses an array but allows its capacity to change when necessary.
+
+Suppose the array becomes full:
+
+[10][20][30][40]
+
+To insert another item, we cannot simply place it after the array because there is no available position.
+
+Instead:
+
+1. Create a larger array.
+2. Copy the existing items.
+3. Continue using the new array.
+4. Insert the new item.
+
+Conceptually:
+
+[10][20][30][40]
+        ↓
+create larger array
+        ↓
+[10][20][30][40][ ][ ][ ][ ]
+
+The resize operation itself can take Θ(n) because the existing items must be copied.
+
+However, resizing does not happen on every insertion.
+
+---
+
+### 4. Amortized Analysis
+
+A single dynamic-array resize can be expensive because many elements may need to be copied.
+
+But resizing happens only occasionally.
+
+If the array grows geometrically, many cheap insertions occur between expensive resizing operations.
+
+Therefore, although one particular insertion may cost Θ(n), the insertion-at-the-end operation has Θ(1) amortized cost.
+
+The important idea:
+
+> An occasional expensive operation can be spread over many cheap operations.
+
+---
+
+### 5. Dynamic Array Deletion and Shrinking
+
+Dynamic arrays can also become too empty after repeated deletions.
+
+Example:
+
+Capacity = 8
+
+[ A ][ B ][   ][   ][   ][   ][   ][   ]
+
+Only 2 of 8 spaces contain items.
+
+Keeping a very large array for only a few items wastes space, so the array can eventually shrink.
+
+Shrinking requires creating a smaller array and copying the remaining items, so a single shrinking operation can also be expensive.
+
+However, we should not shrink immediately after every deletion or make the new array exactly the size of the current data.
+
+Otherwise, alternating operations could cause:
+
+delete → shrink → insert → grow → delete → shrink → insert → grow
+
+This would cause repeated expensive resizing.
+
+---
+
+### 6. Deletion Threshold `r_d` and Target Fill Ratio `r_i`
+
+`r_d` represents the deletion threshold.
+
+It answers:
+
+> When has the array become sufficiently empty that we should shrink?
+
+`r_i` represents the target fill ratio after resizing.
+
+It answers:
+
+> After shrinking, how full should the new array be?
+
+We choose:
+
+`r_d < r_i`
+
+This creates a buffer of unused capacity after shrinking.
+
+Example:
+
+Suppose:
+
+Capacity = 8
+
+[ A ][ B ][   ][   ][   ][   ][   ][   ]
+
+When the array becomes sufficiently empty, we might shrink it to:
+
+[ A ][ B ][   ][   ]
+
+Now there is still spare capacity for future insertions.
+
+The purpose is to avoid immediately alternating between shrinking and growing.
+
+Important mental model:
+
+- `r_d` = when to shrink
+- `r_i` = how much capacity to leave after shrinking
+- `r_d < r_i` = creates a buffer between resizing operations
+
+The exact mathematical threshold analysis is less important for the first pass than understanding why the buffer is necessary.
+
+---
+
+### 7. Array vs Linked List vs Dynamic Array
+
+#### Array
+
+Main idea:
+
+> Direct access by index.
+
+[10][20][30][40]
+ 0   1   2   3
+
+Good for indexed access, but insertion/deletion may require shifting items.
+
+#### Linked List
+
+Main idea:
+
+> Follow pointers from node to node.
+
+10 → 20 → 30 → 40
+
+Good for operations that can be performed by changing links, but arbitrary indexed access requires traversing the list.
+
+#### Dynamic Array
+
+Main idea:
+
+> Array indexing + resizing.
+
+It retains fast indexed access while allowing the sequence to grow and shrink.
+
+Appending/removing at the end can be efficient, with resizing handled occasionally.
+
+Python's `list` is implemented as a dynamic array.
+
+---
+
+## Key Concepts to Remember
+
+1. Array → direct index access.
+2. Linked list → nodes connected by pointers.
+3. Dynamic array → resizable array.
+4. Array insertion/deletion can require shifting items.
+5. Dynamic-array resizing can require copying items.
+6. A single resize can be expensive.
+7. Amortized analysis spreads occasional expensive work across many cheap operations.
+8. Dynamic arrays need both growth and shrinking strategies.
+9. `r_d` tells us when the array is too empty and should shrink.
+10. `r_i` tells us how much capacity to provide after shrinking.
+11. Keeping `r_d < r_i` prevents repeated grow/shrink operations.
+
